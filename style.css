@@ -200,6 +200,7 @@ hr {
     border: 1px solid #999;
 }
 .pico img + img { margin-left: 6px; }
+@media (max-width: 600px) { .pico img { height: 56px; } }
 
 /* Skills */
 .skills div { margin-bottom: 6px; }
