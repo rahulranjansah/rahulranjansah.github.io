@@ -199,6 +199,7 @@ hr {
     border-radius: 5px;
     border: 1px solid #999;
 }
+.pico img + img { margin-left: 6px; }
 
 /* Skills */
 .skills div { margin-bottom: 6px; }
