@@ -6,6 +6,7 @@
     <title>Rahul Ranjan Sah</title>
     <meta name="description" content="Rahul Ranjan Sah - physics and computer science undergraduate at Furman University working on laser-matter simulations, physical neural networks and machine learning.">
     <link rel="icon" href="img/gracious.svg">
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
     <link rel="stylesheet" type="text/css" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   </head>
@@ -25,6 +26,7 @@
             <a href="https://twitter.com/rahulranjansah_" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
             <a href="Rahul_Ranjan_Sah_CV.pdf" title="CV (pdf)"><i class="fas fa-file-pdf"></i></a>
             <span class="iico" id="iemail" title="click to reveal" style="cursor: pointer;"><i class="fas fa-envelope"></i></span>
+            <span class="iico" id="itheme" title="toggle dark mode"><i class="fas fa-moon"></i></span>
           </div>
           <div id="demail"></div> <!-- will reveal email -->
         </div>
@@ -109,7 +111,7 @@
           <img src="img/logos/naso.png" alt="Nepal Astronomical Society" />
         </div>
         <div class="desc">
-          Astronomy outreach volunteer and olympiad trainer with the <a href="https://nepalastronomicalsociety.org/">Nepal Astronomical Society</a>, visiting schools around Kathmandu and co-authoring an astronomy instruments handbook in Maithili.
+          Astronomy outreach volunteer and olympiad trainer with the <a href="https://nepalastronomicalsociety.org/">Nepal Astronomical Society</a>. Visited schools around Kathmandu and co-authored an astronomy instruments handbook in Maithili.
         </div>
       </div>
 
@@ -351,8 +353,11 @@
           <a href="https://www.linkedin.com/in/rahulranjansah/" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           <a href="https://github.com/rahulranjansah/" title="GitHub"><i class="fab fa-github"></i></a>
         </div>
+        <div class="counters">
         <div id="flag">
-          <a href="https://info.flagcounter.com/y5R7"><img src="https://s11.flagcounter.com/count/y5R7/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_18/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+          <a href="https://info.flagcounter.com/y5R7"><img id="flagimg" src="https://s11.flagcounter.com/count/y5R7/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_18/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+        </div>
+        <!-- visitor globe goes here, beside the flag counter -->
         </div>
         <div>&copy; 2026 Rahul Ranjan Sah. Designed by Rahul and AI.</div>
       </div>
@@ -372,6 +377,39 @@
         demail.style.opacity = e_is_shown ? 0 : 1;
         e_is_shown = !e_is_shown;
       })
+    </script>
+
+    <!-- dark / light mode toggle -->
+    <script type="text/javascript">
+      (function(){
+        var root = document.documentElement;
+        var btn = document.getElementById('itheme');
+        var icon = btn.querySelector('i');
+        var flag = document.getElementById('flagimg');
+        var light = "https://s11.flagcounter.com/count/y5R7/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_18/viewers_0/labels_0/pageviews_0/flags_0/percent_0/";
+        var dark  = "https://s11.flagcounter.com/count/y5R7/bg_121417/txt_D6D6D6/border_3A3D42/columns_2/maxflags_18/viewers_0/labels_0/pageviews_0/flags_0/percent_0/";
+        function isDark(){
+          var t = root.getAttribute('data-theme');
+          if (t) return t === 'dark';
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        function paint(){
+          var d = isDark();
+          icon.className = d ? 'fas fa-sun' : 'fas fa-moon';
+          btn.title = d ? 'switch to light mode' : 'switch to dark mode';
+          if (flag) flag.src = d ? dark : light;
+        }
+        btn.addEventListener('click', function(){
+          var next = isDark() ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch(e) {}
+          paint();
+        });
+        if (window.matchMedia) {
+          window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+        }
+        paint();
+      })();
     </script>
 
     <!-- chatbot (kept from the previous version of the site) -->
