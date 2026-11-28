@@ -234,5 +234,5 @@ footer .social a:hover { color: #1a5fb4; }
 @media (max-width: 768px) { .hcol { grid-column: span 12; } }
 .htitle { font-size: 18px; color: #555; margin-bottom: 6px; }
 .ilist { list-style: none; padding: 0; margin: 0; }
-.ilist li { margin-bottom: 6px; padding-left: 26px; position: relative; font-size: 15px; }
-.ilist li i { position: absolute; left: 0; top: 3px; width: 18px; text-align: center; color: #777; font-size: 14px; }
+.ilist li { margin-bottom: 8px; padding-left: 32px; position: relative; font-size: 15px; min-height: 22px; }
+.ilist li img { position: absolute; left: 0; top: 0; width: 22px; height: 22px; object-fit: contain; border-radius: 4px; }
